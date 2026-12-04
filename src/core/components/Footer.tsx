@@ -1,28 +1,21 @@
-import { ArrowUp } from 'lucide-react'
 import { SOCIAL_LINKS } from '@/core/constants/navigation'
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/70">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:px-8">
+    <footer className="border-t">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
         <p>
-          © {new Date().getFullYear()} <span className="font-medium text-foreground">Maryana Sampaio</span>
-          <span className="mx-2 text-border">·</span>
-          Feito com React, TypeScript e Tailwind CSS
+          © {new Date().getFullYear()} <span className="text-foreground">Maryana Sampaio</span>
         </p>
-        <div className="flex items-center gap-5">
-          <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+        <div className="flex gap-6">
+          <a href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" className="hover:text-lime">
             GitHub
           </a>
-          <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+          <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer" className="hover:text-lime">
             LinkedIn
           </a>
-          <a
-            href="#inicio"
-            className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
-            aria-label="Voltar ao topo"
-          >
-            Topo <ArrowUp className="size-3.5" />
+          <a href="#inicio" className="hover:text-lime">
+            Topo ↑
           </a>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import profileImage from '@/assets/image.png'
+import profileImage from '@/assets/minha foto.png'
 import type { AboutParagraph, AboutPersonalInfo, AboutSection } from '../models/AboutModels'
 
 export const aboutPersonalInfoMock: AboutPersonalInfo = {

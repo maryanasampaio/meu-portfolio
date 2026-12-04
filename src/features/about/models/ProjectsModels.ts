@@ -14,4 +14,6 @@ export interface Project {
   imageUrl?: string
   videoUrl?: string
   endpoints?: string[]
+  /** Imagem de capa para o carrossel (se ausente, usa o vídeo, a imagem ou uma capa gerada) */
+  coverUrl?: string
 }

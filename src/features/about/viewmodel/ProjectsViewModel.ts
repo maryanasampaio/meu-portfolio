@@ -72,6 +72,7 @@ export function useProjectsViewModel() {
 
   return {
     isLoading,
+    projects,
     totalCount: projects.length,
     searchTerm,
     setSearchTerm,

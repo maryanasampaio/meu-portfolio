@@ -1,47 +1,38 @@
-import { Mail } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Reveal } from '@/core/components/Reveal'
-import { Section, SectionSkeleton } from '@/core/components/Section'
-import { ContactList } from '@/features/about/components/contact/ContactList'
 import { useContactViewModel } from '../../viewmodel/ContactViewModel'
 
 export function ContactSection() {
   const vm = useContactViewModel()
   const email = vm.contacts.find((c) => c.icon === 'Mail')
+  const others = vm.contacts.filter((c) => c.icon !== 'Mail')
 
   return (
-    <Section id="contato" className="pb-28">
-      {!vm.pageInfo ? (
-        <SectionSkeleton />
-      ) : (
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border bg-card/70 p-8 backdrop-blur sm:p-12">
-            <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-primary/20 blur-3xl" />
-            <div aria-hidden className="absolute -bottom-24 -left-24 size-72 rounded-full bg-highlight/15 blur-3xl" />
-
-            <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
-              <div>
-                <p className="mb-3 flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-primary uppercase">
-                  <span>04</span>
-                  <span className="h-px w-8 bg-primary/40" />
-                  <span>Contato</span>
-                </p>
-                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{vm.pageInfo.title}</h2>
-                <p className="mt-4 max-w-md text-base text-pretty text-muted-foreground sm:text-lg">{vm.pageInfo.description}</p>
-                {email && (
-                  <Button asChild size="lg" className="mt-8 h-11 rounded-full px-6 shadow-lg shadow-primary/25">
-                    <a href={email.href}>
-                      <Mail className="mr-1 size-4" />
-                      Enviar um email
-                    </a>
-                  </Button>
-                )}
-              </div>
-              <ContactList contacts={vm.contacts} />
-            </div>
-          </div>
-        </Reveal>
-      )}
-    </Section>
+    <section id="contato" className="relative overflow-hidden px-6 py-28 text-center sm:py-40">
+      <div aria-hidden className="absolute bottom-0 left-1/2 h-72 w-[700px] max-w-full -translate-x-1/2 translate-y-1/2 rounded-full bg-lime/15 blur-[100px]" />
+      <Reveal className="relative">
+        <p className="mb-4 font-pixel text-sm font-black tracking-[0.15em] text-lime">04 / CONTATO</p>
+        <h2 className="text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.05] font-light tracking-tight">
+          Vamos construir
+          <br />
+          <span className="font-pixel font-black">algo juntos?</span>
+        </h2>
+        {vm.pageInfo && <p className="mx-auto mt-6 max-w-md font-light text-muted-foreground">{vm.pageInfo.description}</p>}
+        {email && (
+          <a
+            href={email.href}
+            className="mt-10 inline-block border-b border-lime/40 pb-1 font-pixel text-xl font-black break-all text-lime transition-colors hover:border-lime sm:text-3xl"
+          >
+            {email.value}
+          </a>
+        )}
+        <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
+          {others.map((c) => (
+            <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="hover:text-lime">
+              {c.label} ↗
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </section>
   )
 }

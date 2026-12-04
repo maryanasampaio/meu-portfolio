@@ -8,6 +8,7 @@ export const projectsMock: Project[] = [
       'Aplicação fullstack desenvolvida para resolver problemas reais de gestão de uma loja de móveis: organização do estoque, divulgação dos produtos, acompanhamento das vendas e análise dos resultados financeiros. Funcionalidades incluem CRUD de produtos, controle de estoque com marcação de vendidos, listagem paginada com filtros inteligentes por categoria/marca/preço/data, sistema de favoritos, notificações de novos produtos, compartilhamento de anúncios, simulador financeiro com comparação de cenários e dashboard com histórico de lucros, produtos vendidos, ranking de desempenho e indicadores para tomada de decisão. Desenvolvida como PWA para instalação direta no celular.',
     technologies: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'REST API', 'MariaDB'],
     demo: 'https://util-lar.com/',
+    coverUrl: '/images/covers/util-lar.png',
     category: 'Fullstack',
     videoUrl: 'https://media.githubusercontent.com/media/maryanasampaio/meu-portfolio/main/public/videos/util-lar.mp4',
   },
@@ -18,6 +19,7 @@ export const projectsMock: Project[] = [
       'Aplicação fullstack com frontend em React 19 + TypeScript + Tailwind CSS e backend em PHP com Laravel e MySQL. Possui metas diárias, mensais e anuais, editor de blocos estilo Notion, notificações push (PWA), autenticação JWT e API REST completa.',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'PHP', 'Laravel', 'MySQL'],
     github: 'https://github.com/maryanasampaio/gerenciamento_de_tarefas',
+    coverUrl: '/images/covers/taskflow.png',
     category: 'Fullstack',
     videoUrl: 'https://media.githubusercontent.com/media/maryanasampaio/meu-portfolio/main/public/videos/Tarefas.mp4',
   },
@@ -58,6 +60,7 @@ export const projectsMock: Project[] = [
     longDescription:
       'Projeto desenvolvido em grupo com objetivo de automatizar processos de atendimento e gestão comercial. A solução contempla gestão de contatos, acompanhamento de etapas do funil, distribuição automatizada de leads e operação online integrada a um bot no WhatsApp. Arquitetura fullstack com frontend em Angular e backend em Java com Spring Boot.',
     technologies: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'REST API'],
+    coverUrl: '/images/covers/ads.png',
     category: 'Fullstack',
     isGroupParticipation: true,
     videoUrl: 'https://media.githubusercontent.com/media/maryanasampaio/meu-portfolio/main/public/videos/crm.mp4',
