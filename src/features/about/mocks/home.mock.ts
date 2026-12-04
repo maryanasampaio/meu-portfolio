@@ -1,11 +1,11 @@
-import type { PersonalInfo, Skill, Stat } from "../models/HomeModels"
+import type { PersonalInfo, Skill, Stat } from '../models/HomeModels'
 
- 
 export const homePersonalInfoMock: PersonalInfo = {
   name: 'Maryana Sampaio',
   title: 'Desenvolvedora de Software',
   description:
     'Apaixonada por tecnologia, busco transformar ideias em soluções reais com foco em qualidade, impacto e evolução contínua.',
+  availability: 'Aberta a novas oportunidades',
   githubUrl: 'https://github.com/maryanasampaio',
   linkedinUrl: 'https://www.linkedin.com/in/maryanasampaio',
 }
@@ -36,5 +36,4 @@ export const homeStatsMock: Stat[] = [
   { value: '9+', label: 'Tecnologias' },
   { value: '12+', label: 'Projetos' },
   { value: '2+', label: 'Anos de experiência' },
-
 ]

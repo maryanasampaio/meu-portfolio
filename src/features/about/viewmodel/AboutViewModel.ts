@@ -1,43 +1,27 @@
-import { useEffect, useState } from 'react'
-import type { AboutPersonalInfo, AboutParagraph } from '../models/AboutModels'
-import type { Experience } from '../models/ExperienceModels'
-import type { Education } from '../models/EducationModels'
+import { useQuery } from '@tanstack/react-query'
 import { AboutRepository } from '../repository/AboutRepository'
 
 export function useAboutViewModel() {
-  const [personalInfo, setPersonalInfo] = useState<AboutPersonalInfo | null>(null)
-  const [aboutText, setAboutText] = useState<AboutParagraph[]>([])
-  const [experiences, setExperiences] = useState<Experience[]>([])
-  const [education, setEducation] = useState<Education[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    let mounted = true
-    ;(async () => {
-      const [info, text, exp, edu] = await Promise.all([
+  const { data, isLoading } = useQuery({
+    queryKey: ['about'],
+    queryFn: async () => {
+      const [personalInfo, paragraphs, sections, experiences, education] = await Promise.all([
         AboutRepository.getPersonalInfo(),
         AboutRepository.getAboutText(),
+        AboutRepository.getSections(),
         AboutRepository.getExperiences(),
         AboutRepository.getEducation(),
       ])
-      if (mounted) {
-        setPersonalInfo(info)
-        setAboutText(text)
-        setExperiences(exp)
-        setEducation(edu)
-        setIsLoading(false)
-      }
-    })()
-    return () => {
-      mounted = false
-    }
-  }, [])
+      return { personalInfo, paragraphs, sections, experiences, education }
+    },
+  })
 
   return {
-    personalInfo,
-    aboutText,
-    experiences,
-    education,
+    personalInfo: data?.personalInfo ?? null,
+    paragraphs: data?.paragraphs ?? [],
+    sections: data?.sections ?? [],
+    experiences: data?.experiences ?? [],
+    education: data?.education ?? [],
     isLoading,
   }
 }

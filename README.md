@@ -6,7 +6,7 @@ O projeto foi construído como uma SPA com React, TypeScript e Vite, com foco em
 
 ## Visão Geral
 
-- Página única com navegação suave entre as seções Home, Sobre, Projetos e Contato
+- Página única com navegação suave entre as seções Início, Sobre, Experiência, Projetos e Contato (com indicação da seção ativa)
 - Seção inicial com apresentação pessoal, resumo profissional, skills e estatísticas
 - Seção Sobre com foto, textos descritivos, experiências profissionais e formação acadêmica
 - Seção de projetos com busca, filtros e cards com mídia
@@ -64,17 +64,21 @@ src/
 
 ## Organização da interface
 
-### Home
+### Início
 
-Apresenta nome, título profissional, descrição curta, principais habilidades e indicadores.
+Apresenta nome, título profissional, descrição, foto, disponibilidade e indicadores.
 
 ### Sobre
 
-Centraliza resumo profissional, foto, experiência profissional e formação acadêmica.
+Resumo profissional, formação, interesses e áreas de atuação (frontend, backend e banco de dados).
+
+### Experiência
+
+Linha do tempo das experiências profissionais e formação acadêmica.
 
 ### Projetos
 
-Exibe projetos em destaque com busca por texto, filtros por tecnologia e suporte a mídia em vídeo nos cards.
+Exibe projetos com filtro por categoria, busca por texto, filtro por tecnologia e mídia em vídeo, imagem ou lista de endpoints (APIs).
 
 ### Contato
 

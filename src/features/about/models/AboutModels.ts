@@ -3,16 +3,10 @@ export interface AboutPersonalInfo {
   profileImage: string
 }
 
-export type HighlightPosition = 'start' | 'middle' | 'end'
-
-export interface ParagraphHighlight {
-  text: string
-  position: HighlightPosition
-}
-
 export interface AboutParagraph {
   content: string
-  highlight: ParagraphHighlight | null
+  /** Trecho de `content` que deve aparecer em destaque */
+  highlight?: string
 }
 
 export interface AboutSection {

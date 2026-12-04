@@ -1,18 +1,14 @@
 import type { Stat } from '@/features/about/models/HomeModels'
 
-interface StatsRowProps {
-  stats: Stat[]
-}
-
-export function StatsRow({ stats }: StatsRowProps) {
+export function StatsRow({ stats }: { stats: Stat[] }) {
   return (
-    <div className="flex items-center gap-8 text-sm">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-4">
       {stats.map((stat) => (
-        <div key={stat.label}>
-          <p className="text-2xl font-bold text-primary mb-1">{stat.value}</p>
-          <p className="text-muted-foreground">{stat.label}</p>
+        <div key={stat.label} className="bg-card/90 px-5 py-4">
+          <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+          <dd className="mt-1 text-2xl font-semibold tracking-tight">{stat.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   )
 }

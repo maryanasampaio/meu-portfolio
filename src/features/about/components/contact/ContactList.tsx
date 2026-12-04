@@ -1,35 +1,33 @@
-import { Mail, Linkedin, Github, Instagram } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import type { Contact } from '@/features/about/models/ContactModels'
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail, type LucideIcon } from 'lucide-react'
+import type { Contact, ContactIcon } from '@/features/about/models/ContactModels'
 
-interface ContactListProps {
-  contacts: Contact[]
-}
+const ICONS: Record<ContactIcon, LucideIcon> = { Mail, Linkedin, Github, Instagram }
 
-export function ContactList({ contacts }: ContactListProps) {
-  const getIcon = (iconName: string) => {
-    const icons = { Mail, Linkedin, Github, Instagram }
-    return icons[iconName as keyof typeof icons]
-  }
-
+export function ContactList({ contacts }: { contacts: Contact[] }) {
   return (
-    <div className="space-y-6">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
       {contacts.map((contact) => {
-        const Icon = getIcon(contact.icon)
+        const Icon = ICONS[contact.icon]
+        const external = !contact.href.startsWith('mailto:')
         return (
-          <div key={contact.label} className="flex items-center gap-4">
-            <Icon className="w-5 h-5 text-muted-foreground" />
-            <div className="flex-1">
-              <p className="text-sm font-medium mb-1">{contact.label}</p>
-              <Button asChild variant="link" className="h-auto p-0 text-base">
-                <a href={contact.href} target="_blank" rel="noreferrer">
-                  {contact.value}
-                </a>
-              </Button>
-            </div>
-          </div>
+          <li key={contact.label}>
+            <a
+              href={contact.href}
+              {...(external && { target: '_blank', rel: 'noreferrer' })}
+              className="group flex items-center gap-4 rounded-xl border bg-background/50 p-4 transition-colors hover:border-primary/40 hover:bg-primary/5"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+                <Icon className="size-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs text-muted-foreground">{contact.label}</span>
+                <span className="block truncate text-sm font-medium">{contact.value}</span>
+              </span>
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary" />
+            </a>
+          </li>
         )
       })}
-    </div>
+    </ul>
   )
 }

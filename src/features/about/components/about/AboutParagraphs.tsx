@@ -1,30 +1,22 @@
 import type { AboutParagraph } from '@/features/about/models/AboutModels'
 
-interface AboutParagraphsProps {
-  paragraphs: AboutParagraph[]
+function renderWithHighlight({ content, highlight }: AboutParagraph) {
+  if (!highlight || !content.includes(highlight)) return content
+  const [before, ...rest] = content.split(highlight)
+  return (
+    <>
+      {before}
+      <span className="font-medium text-foreground">{highlight}</span>
+      {rest.join(highlight)}
+    </>
+  )
 }
 
-export function AboutParagraphs({ paragraphs }: AboutParagraphsProps) {
+export function AboutParagraphs({ paragraphs }: { paragraphs: AboutParagraph[] }) {
   return (
-    <div className="flex-1 space-y-4 text-muted-foreground">
-      {paragraphs.map((paragraph, index) => (
-        <p key={index}>
-          {paragraph.highlight ? (
-            <>
-              {paragraph.highlight.position === 'start' ? (
-                <>
-                  Sou estudante de <span className="text-foreground font-medium">{paragraph.highlight.text}</span> com experiência prática
-                  em desenvolvimento fullstack. Trabalho com arquitetura de aplicações modernas, desde APIs RESTful até interfaces
-                  responsivas e intuitivas.
-                </>
-              ) : (
-                paragraph.content
-              )}
-            </>
-          ) : (
-            paragraph.content
-          )}
-        </p>
+    <div className="space-y-5 text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph.content}>{renderWithHighlight(paragraph)}</p>
       ))}
     </div>
   )

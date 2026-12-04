@@ -1,33 +1,18 @@
-import { useEffect, useState } from 'react'
-import type { Contact, PageInfo } from '../models/ContactModels'
+import { useQuery } from '@tanstack/react-query'
 import { ContactRepository } from '../repository/ContactRepository'
 
 export function useContactViewModel() {
-  const [contacts, setContacts] = useState<Contact[]>([])
-  const [pageInfo, setPageInfo] = useState<PageInfo | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    let mounted = true
-    ;(async () => {
-      const [cts, info] = await Promise.all([
-        ContactRepository.getContacts(),
-        ContactRepository.getPageInfo(),
-      ])
-      if (mounted) {
-        setContacts(cts)
-        setPageInfo(info)
-        setIsLoading(false)
-      }
-    })()
-    return () => {
-      mounted = false
-    }
-  }, [])
+  const { data, isLoading } = useQuery({
+    queryKey: ['contact'],
+    queryFn: async () => {
+      const [contacts, pageInfo] = await Promise.all([ContactRepository.getContacts(), ContactRepository.getPageInfo()])
+      return { contacts, pageInfo }
+    },
+  })
 
   return {
-    contacts,
-    pageInfo,
+    contacts: data?.contacts ?? [],
+    pageInfo: data?.pageInfo ?? null,
     isLoading,
   }
 }
