@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 import type { Project } from '../../models/ProjectsModels'
 import { ProjectOrbit } from '../../components/projects/ProjectOrbit'
 import { useHomeViewModel } from '../../viewmodel/HomeViewModel'
-import { useAboutViewModel } from '../../viewmodel/AboutViewModel'
 
 interface HeroSectionProps {
   projects: Project[]
@@ -11,22 +10,10 @@ interface HeroSectionProps {
 
 export function HeroSection({ projects, onSelectProject }: HeroSectionProps) {
   const { personalInfo } = useHomeViewModel()
-  const about = useAboutViewModel()
 
   return (
     <section id="inicio" className="overflow-hidden pt-14 pb-10 text-center sm:pt-20">
       <div className="px-6">
-        <p className="mb-8 inline-flex items-center gap-3 rounded-full border border-lime/25 py-1 pr-4 pl-1 text-xs text-lime">
-          {about.personalInfo && (
-            <img src={about.personalInfo.profileImage} alt="" className="size-7 rounded-full object-cover object-[center_18%]" />
-          )}
-          <span className="relative flex size-2">
-            <span className="animate-ping-soft absolute inset-0 rounded-full bg-lime" />
-            <span className="relative size-2 rounded-full bg-lime shadow-[0_0_10px] shadow-lime" />
-          </span>
-          {personalInfo?.availability ?? 'Aberta a novas oportunidades'}
-        </p>
-
         <h1 className="text-[clamp(2.5rem,6.5vw,4.9rem)] leading-[1.05] font-light tracking-tight">
           Transformo ideias em
           <br />

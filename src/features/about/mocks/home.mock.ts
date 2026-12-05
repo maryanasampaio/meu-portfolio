@@ -5,7 +5,6 @@ export const homePersonalInfoMock: PersonalInfo = {
   title: 'Desenvolvedora de Software',
   description:
     'Apaixonada por tecnologia, busco transformar ideias em soluções reais com foco em qualidade, impacto e evolução contínua.',
-  availability: 'Aberta a novas oportunidades',
   githubUrl: 'https://github.com/maryanasampaio',
   linkedinUrl: 'https://www.linkedin.com/in/maryanasampaio',
 }
@@ -26,14 +25,14 @@ export const homeSkillsMock: Skill[] = [
   {
     title: 'Database',
     description: 'Modelagem, consultas e integrações',
-    technologies: ['MySQL', 'PL/SQL', 'PostgreSQL', 'Modelagem de Dados'],
+    technologies: ['SQL', 'MySQL', 'MariaDB', 'PostgreSQL', 'PL/SQL', 'Modelagem de Dados'],
     icon: 'Database',
   },
 ]
 
 export const homeStatsMock: Stat[] = [
-  { value: '5+', label: 'Linguagens' },
-  { value: '9+', label: 'Tecnologias' },
-  { value: '12+', label: 'Projetos' },
-  { value: '2+', label: 'Anos de experiência' },
+  { value: '8+', label: 'Linguagens' },
+  { value: '15+', label: 'Tecnologias' },
+  { value: '25+', label: 'Projetos' },
+  { value: '3+', label: 'Anos de experiência' },
 ]

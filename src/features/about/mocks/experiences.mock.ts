@@ -5,7 +5,7 @@ export const experiencesMock: Experience[] = [
   {
     role: 'Analista e Desenvolvedora de Software Full Stack',
     company: 'Dismoto Honda',
-    period: 'Nov 2024 — Presente',
+    period: 'Out 2025 — Presente',
     location: 'Arapiraca — AL',
     current: true,
     responsibilities: [
@@ -21,7 +21,7 @@ export const experiencesMock: Experience[] = [
   {
     role: 'Analista e Desenvolvedora de Software Full Stack',
     company: 'OFM Systems',
-    period: 'Out 2024 — Nov 2025 (1 ano e 1 mês)',
+    period: 'Out 2024 — Out 2025 (1 ano)',
     location: 'Maceió — AL',
     responsibilities: [
       'Atuação no desenvolvimento e manutenção de aplicações web',

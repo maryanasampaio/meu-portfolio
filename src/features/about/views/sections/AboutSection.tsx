@@ -5,7 +5,6 @@ import { useHomeViewModel } from '../../viewmodel/HomeViewModel'
 export function AboutSection() {
   const about = useAboutViewModel()
   const home = useHomeViewModel()
-  const currentJob = about.experiences.find((exp) => exp.current)
 
   return (
     <section id="sobre" className="mx-auto max-w-6xl overflow-x-clip px-6 py-24 sm:py-32">
@@ -17,14 +16,8 @@ export function AboutSection() {
               <img
                 src={about.personalInfo.profileImage}
                 alt={`Foto de ${about.personalInfo.name}`}
-                className="glow-lime relative aspect-[4/5] w-full rounded-3xl object-cover bg-gradient-to-b from-lime/25 to-card object-top grayscale-[60%] transition duration-700 group-hover:grayscale-0"
+                className="glow-lime relative aspect-[4/5] w-full rounded-3xl object-cover bg-gradient-to-b from-lime/25 to-card object-top transition duration-700 group-hover:grayscale-[60%]"
               />
-              {currentJob && (
-                <figcaption className="absolute -bottom-5 left-1/2 -translate-x-1/2 rounded-full border border-input bg-background/90 px-5 py-2.5 text-sm whitespace-nowrap backdrop-blur">
-                  <span className="text-muted-foreground">Atualmente em </span>
-                  <span className="text-lime">{currentJob.company}</span>
-                </figcaption>
-              )}
             </figure>
           </Reveal>
         )}

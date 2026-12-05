@@ -18,7 +18,7 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
         <a href="#inicio" className="text-[15px] font-semibold">
-          maryana<span className="text-lime">.</span>
+          maryana sampaio<span className="text-lime">.</span>
         </a>
         <nav aria-label="Seções" className="hidden gap-8 text-sm md:flex">
           {NAV_ITEMS.map((item) => (
