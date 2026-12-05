@@ -5,14 +5,16 @@ export function useAboutViewModel() {
   const { data, isLoading } = useQuery({
     queryKey: ['about'],
     queryFn: async () => {
-      const [personalInfo, paragraphs, sections, experiences, education] = await Promise.all([
+      const [personalInfo, paragraphs, sections, experiences, education, certifications, studying] = await Promise.all([
         AboutRepository.getPersonalInfo(),
         AboutRepository.getAboutText(),
         AboutRepository.getSections(),
         AboutRepository.getExperiences(),
         AboutRepository.getEducation(),
+        AboutRepository.getCertifications(),
+        AboutRepository.getStudying(),
       ])
-      return { personalInfo, paragraphs, sections, experiences, education }
+      return { personalInfo, paragraphs, sections, experiences, education, certifications, studying }
     },
   })
 
@@ -22,6 +24,8 @@ export function useAboutViewModel() {
     sections: data?.sections ?? [],
     experiences: data?.experiences ?? [],
     education: data?.education ?? [],
+    certifications: data?.certifications ?? [],
+    studying: data?.studying ?? [],
     isLoading,
   }
 }
