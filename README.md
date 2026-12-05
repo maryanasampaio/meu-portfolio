@@ -6,12 +6,11 @@ O projeto foi construído como uma SPA com React, TypeScript e Vite, com foco em
 
 ## Visão Geral
 
-- Página única com navegação suave entre as seções Home, Sobre, Projetos e Contato
+- Visual escuro com destaques em verde-limão e carrossel 3D de projetos
 - Seção inicial com apresentação pessoal, resumo profissional, skills e estatísticas
 - Seção Sobre com foto, textos descritivos, experiências profissionais e formação acadêmica
 - Seção de projetos com busca, filtros e cards com mídia
 - Seção de contato com links e formas de acesso profissional
-- Alternância de tema claro e escuro
 - Layout responsivo para desktop e mobile
 
 ## Stack
@@ -64,21 +63,16 @@ src/
 
 ## Organização da interface
 
-### Home
+Visual escuro com destaques em verde-limão e fonte pixelada (Doto) nos títulos. Página única com as seções:
 
-Apresenta nome, título profissional, descrição curta, principais habilidades e indicadores.
+- **Início** — apresentação, disponibilidade e um carrossel 3D curvo com as capas dos projetos
+- **O que eu faço** — frontend, backend e banco de dados
+- **Sobre** — foto, resumo, formação, interesses e indicadores
+- **Experiência** — empresas e atividades (clique para expandir) e formação acadêmica
+- **Projetos** — filtro por categoria, busca, filtro por tecnologia e cards com vídeo/imagem
+- **Contato** — email e redes
 
-### Sobre
-
-Centraliza resumo profissional, foto, experiência profissional e formação acadêmica.
-
-### Projetos
-
-Exibe projetos em destaque com busca por texto, filtros por tecnologia e suporte a mídia em vídeo nos cards.
-
-### Contato
-
-Reúne os canais profissionais para navegação rápida.
+As capas dos projetos ficam em `public/images/covers/` e são definidas pelo campo `coverUrl` em `projects.mock.ts`.
 
 ## Projeto em destaque atual
 

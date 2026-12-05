@@ -1,22 +1,15 @@
-import { aboutPersonalInfoMock, aboutTextMock } from '@/features/about/mocks/about.mock'
-import { mockApi } from '@/features/about/mocks/utils'
-import type { AboutParagraph, AboutPersonalInfo } from '../models/AboutModels'
-import type { Experience } from '../models/ExperienceModels'
+import { aboutPersonalInfoMock, aboutSectionsMock, aboutTextMock } from '@/features/about/mocks/about.mock'
 import { experiencesMock } from '@/features/about/mocks/experiences.mock'
-import type { Education } from '../models/EducationModels'
 import { educationMock } from '@/features/about/mocks/education.mock'
+import { mockApi } from '@/features/about/mocks/utils'
+import type { AboutParagraph, AboutPersonalInfo, AboutSection } from '../models/AboutModels'
+import type { Experience } from '../models/ExperienceModels'
+import type { Education } from '../models/EducationModels'
 
 export const AboutRepository = {
-  async getPersonalInfo(): Promise<AboutPersonalInfo> {
-    return mockApi(aboutPersonalInfoMock)
-  },
-  async getAboutText(): Promise<AboutParagraph[]> {
-    return mockApi(aboutTextMock)
-  },
-  async getExperiences(): Promise<Experience[]> {
-    return mockApi(experiencesMock)
-  },
-  async getEducation(): Promise<Education[]> {
-    return mockApi(educationMock)
-  },
+  getPersonalInfo: (): Promise<AboutPersonalInfo> => mockApi(aboutPersonalInfoMock),
+  getAboutText: (): Promise<AboutParagraph[]> => mockApi(aboutTextMock),
+  getSections: (): Promise<AboutSection[]> => mockApi(aboutSectionsMock),
+  getExperiences: (): Promise<Experience[]> => mockApi(experiencesMock),
+  getEducation: (): Promise<Education[]> => mockApi(educationMock),
 }

@@ -6,11 +6,13 @@ export interface PersonalInfo {
   linkedinUrl: string
 }
 
+export type SkillIcon = 'Code2' | 'Layers' | 'Database'
+
 export interface Skill {
   title: string
   description: string
   technologies: string[]
-  icon: string
+  icon: SkillIcon
 }
 
 export interface Stat {

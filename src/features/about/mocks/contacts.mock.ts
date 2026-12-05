@@ -1,6 +1,5 @@
-import type { Contact, PageInfo } from "../models/ContactModels"
+import type { Contact, PageInfo } from '../models/ContactModels'
 
- 
 export const contactsMock: Contact[] = [
   { icon: 'Mail', label: 'Email', value: 'maryanacem.star2@gmail.com', href: 'mailto:maryanacem.star2@gmail.com' },
   { icon: 'Linkedin', label: 'LinkedIn', value: 'linkedin.com/in/maryanasampaio', href: 'https://www.linkedin.com/in/maryanasampaio' },
@@ -9,7 +8,6 @@ export const contactsMock: Contact[] = [
 ]
 
 export const contactsPageInfoMock: PageInfo = {
-  title: 'Contato',
-  description:
-    'Aberta a oportunidades de trabalho. Entre em contato através dos canais abaixo.',
+  title: 'Vamos conversar?',
+  description: 'Aberta a oportunidades de trabalho. Entre em contato através dos canais abaixo.',
 }

@@ -1,139 +1,68 @@
-import { Badge } from '@/components/ui/badge'
-import { Github, ExternalLink, FileText, Server } from 'lucide-react'
+import { ArrowUpRight, FileText, Github, Users } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import type { Project } from '@/features/about/models/ProjectsModels'
+import { projectAnchorId } from '@/features/about/utils/projectNames'
+import { ProjectCover } from './ProjectCover'
 
-interface ProjectCardProps {
-  project: Project
-}
-
-const categoryColors: Record<string, string> = {
-  Fullstack: 'bg-violet-500/10 text-violet-500 border-violet-500/20',
-  Frontend: 'bg-sky-500/10 text-sky-500 border-sky-500/20',
-  Backend: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-  Mobile: 'bg-orange-500/10 text-orange-500 border-orange-500/20',
-}
-
-export function ProjectCard({ project }: Readonly<ProjectCardProps>) {
-  let mediaContent: React.ReactNode
-
+function ProjectMedia({ project }: { project: Project }) {
   if (project.videoUrl) {
-    mediaContent = (
-      <video
-        controls
-        preload="metadata"
-        playsInline
-        poster={project.imageUrl}
-        className="w-full h-full object-cover"
-      >
+    return (
+      <video controls preload="none" playsInline poster={project.coverUrl ?? project.imageUrl} className="size-full bg-black object-cover">
         <source src={project.videoUrl} type="video/mp4" />
         Seu navegador não suporta vídeos.
       </video>
     )
-  } else if (project.imageUrl) {
-    mediaContent = (
-      <div className="w-full h-full bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 flex items-center justify-center p-4">
-        <img
-          src={project.imageUrl}
-          alt={project.name}
-          className="max-w-full max-h-full object-contain rounded-lg shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-        />
-      </div>
-    )
-  } else {
-    mediaContent = (
-      <div className="w-full h-full bg-gradient-to-br from-emerald-500/10 via-muted to-emerald-500/5 flex flex-col items-center justify-center gap-3">
-        <Server className="w-12 h-12 text-emerald-500/60" />
-        <span className="text-xs font-medium text-emerald-500/80 uppercase tracking-widest">API REST</span>
-      </div>
-    )
   }
+  return <ProjectCover project={project} className="object-[left_top] transition-transform duration-700 group-hover:scale-105" />
+}
+
+export function ProjectCard({ project }: Readonly<{ project: Project }>) {
+  const links = [
+    project.github && { href: project.github, label: 'Código', icon: Github },
+    project.demo && { href: project.demo, label: 'Ver online', icon: ArrowUpRight },
+    project.docs && { href: project.docs, label: 'Docs', icon: FileText },
+  ].filter(Boolean) as { href: string; label: string; icon: typeof Github }[]
 
   return (
-    <div className="bg-card border-2 border-border rounded-2xl overflow-hidden hover:border-primary hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 group flex flex-col hover:scale-[1.02] h-full">
-      {/* Media Section - fixed height for all cards */}
-      <div className="aspect-video w-full bg-muted relative overflow-hidden border-b-2 border-border">
-        {mediaContent}
+    <article
+      id={projectAnchorId(project)}
+      className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-500 hover:border-lime/40 hover:shadow-[0_0_50px_-10px] hover:shadow-lime/25"
+    >
+      <div className="aspect-video overflow-hidden border-b">
+        <ProjectMedia project={project} />
       </div>
-
-      {/* Content Section */}
-      <div className="p-6 flex flex-col flex-grow relative bg-card">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl" />
-
-        {/* Category Badge + Title */}
-        <div className="flex items-start gap-3 mb-2 relative z-10">
-          <h3 className="text-xl font-bold text-foreground flex-1 line-clamp-1">
-            {project.name}
-          </h3>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+          <span className="rounded-full border border-lime/30 px-2.5 py-0.5 text-lime">{project.category}</span>
           {project.isGroupParticipation && (
-            <Badge
-              variant="outline"
-              className="shrink-0 text-xs font-medium border bg-amber-500/10 text-amber-500 border-amber-500/20"
-            >
-              Em grupo
-            </Badge>
-          )}
-          <Badge
-            variant="outline"
-            className={`shrink-0 text-xs font-medium border ${categoryColors[project.category] ?? 'bg-primary/10 text-primary border-primary/20'}`}
-          >
-            {project.category}
-          </Badge>
-        </div>
-
-        <p className="text-sm text-muted-foreground mb-4 line-clamp-4 relative z-10">
-          {project.description}
-        </p>
-
-        {/* Tech Badges */}
-        <div className="flex flex-wrap gap-2 mb-6 relative z-10">
-          {project.technologies.map((tech) => (
-            <Badge
-              key={tech}
-              variant="outline"
-              className="px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-xs rounded-full hover:bg-primary/20 transition-colors"
-            >
-              {tech}
-            </Badge>
-          ))}
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-3 mt-auto relative z-10">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 bg-primary text-primary-foreground py-2 rounded-lg font-medium hover:opacity-90 hover:scale-105 transition-all shadow-lg hover:shadow-primary/50"
-            >
-              <Github size={18} />
-              Código
-            </a>
-          )}
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 border border-border bg-card text-foreground py-2 rounded-lg font-medium hover:bg-accent hover:scale-105 transition-all"
-            >
-              <ExternalLink size={18} />
-              Demo
-            </a>
-          )}
-          {project.docs && (
-            <a
-              href={project.docs}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 border border-border bg-card text-foreground py-2 rounded-lg font-medium hover:bg-accent hover:scale-105 transition-all"
-            >
-              <FileText size={18} />
-              Docs
-            </a>
+            <span className="inline-flex items-center gap-1 rounded-full border border-input px-2.5 py-0.5 text-muted-foreground">
+              <Users className="size-3" /> Em equipe
+            </span>
           )}
         </div>
+        <h3 className="text-xl font-semibold tracking-tight">{project.name}</h3>
+        <p className="mt-2 line-clamp-4 text-sm leading-relaxed font-light text-muted-foreground">{project.description}</p>
+        <p className="mt-4 text-xs text-muted-foreground">{project.technologies.join(' · ')}</p>
+        {links.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-6">
+            {links.map(({ href, label, icon: Icon }, i) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors',
+                  i === 0 ? 'bg-lime font-medium text-lime-foreground hover:bg-lime/85' : 'border border-input hover:border-lime hover:text-lime',
+                )}
+              >
+                <Icon className="size-4" />
+                {label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+    </article>
   )
 }

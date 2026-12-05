@@ -1,6 +1,5 @@
-import type { PersonalInfo, Skill, Stat } from "../models/HomeModels"
+import type { PersonalInfo, Skill, Stat } from '../models/HomeModels'
 
- 
 export const homePersonalInfoMock: PersonalInfo = {
   name: 'Maryana Sampaio',
   title: 'Desenvolvedora de Software',
@@ -26,15 +25,14 @@ export const homeSkillsMock: Skill[] = [
   {
     title: 'Database',
     description: 'Modelagem, consultas e integrações',
-    technologies: ['MySQL', 'PL/SQL', 'PostgreSQL', 'Modelagem de Dados'],
+    technologies: ['SQL', 'MySQL', 'MariaDB', 'PostgreSQL', 'PL/SQL', 'Modelagem de Dados'],
     icon: 'Database',
   },
 ]
 
 export const homeStatsMock: Stat[] = [
-  { value: '5+', label: 'Linguagens' },
-  { value: '9+', label: 'Tecnologias' },
-  { value: '12+', label: 'Projetos' },
-  { value: '2+', label: 'Anos de experiência' },
-
+  { value: '8+', label: 'Linguagens' },
+  { value: '15+', label: 'Tecnologias' },
+  { value: '25+', label: 'Projetos' },
+  { value: '3+', label: 'Anos de experiência' },
 ]

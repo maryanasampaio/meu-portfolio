@@ -1,5 +1,7 @@
+export type ContactIcon = 'Mail' | 'Linkedin' | 'Github' | 'Instagram'
+
 export interface Contact {
-  icon: string
+  icon: ContactIcon
   label: string
   value: string
   href: string
